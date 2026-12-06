@@ -1,17 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
+<!--
+  ============================================================================
+  HOW TO EDIT THIS PAGE  (read me first)
+  ============================================================================
+
+  WHERE TO EDIT
+  - On GitHub, open index.html and click the pencil icon (Edit) at top right.
+  - Press Cmd-F to search. Every section starts with a line like
+        SECTION: WRITING
+    and every card starts with a line like
+        CARD START: Your AI Infrastructure Must Evolve
+    so search for "SECTION:" or for the title you want to change.
+  - When you're done, click "Commit changes". Wait a minute or two, then
+    reload your site with Cmd-Shift-R.
+
+  THE GOLDEN RULE
+  - Change only the words BETWEEN the > and < characters. For example, in
+        <h3>Your AI Infrastructure Must Evolve</h3>
+    you can change "Your AI Infrastructure Must Evolve", but leave <h3> and
+    </h3> alone.
+  - To change a link, change only the address inside the quotation marks
+    after href= and keep the quotation marks.
+
+  SPECIAL CHARACTERS
+  - Type an ampersand as &amp;   (for example: Videos &amp; Talks)
+  - Curly quotes, dashes, and accented letters are fine to type normally.
+
+  IMAGES
+  - Upload images to the "Assets" folder in your repo.
+  - Names must match exactly, including capital letters: Assets/ghost-nebula.jpg
+    is not the same as Assets/Ghost-Nebula.jpg. Avoid spaces in file names.
+
+  ADDING A CARD
+  - Copy everything from a "CARD START" line down to its "CARD END" line,
+    paste it right after another card's "CARD END" line, and edit the words.
+
+  IF SOMETHING BREAKS
+  - On GitHub, open index.html, click "History", open the last version that
+    worked, and copy it back. Nothing you do here is permanent.
+
+  The long block of "DESIGN SETTINGS" right below controls how the page looks.
+  You don't need to touch it. Scroll down to "PAGE CONTENT STARTS HERE".
+  ============================================================================
+-->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Michael Kieran | Product Marketing for AI Infrastructure</title>
-<meta name="description" content="Michael Kieran leads messaging and go-to-market for IBM Storage Scale, focused on object storage, inference, and KV cache for AI factories. Emmy-winning writer, author, and astrophotographer.">
+
+<!-- Text shown in the browser tab and in search results -->
+<title>Michael Kieran | Product Marketing for Storage and AI Infrastructure</title>
+<meta name="description" content="Michael Kieran leads marketing and GTM for IBM Storage Scale, develops messaging for IBM Fusion, and manages the IBM Storage–NVIDIA marketing relationship. Emmy-winning writer, author, and astrophotographer.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+
+<!-- ======================================================================
+     DESIGN SETTINGS (colors, fonts, spacing). No need to edit below here
+     until "PAGE CONTENT STARTS HERE". The colors in the first block can be
+     changed if you ever want to.
+     ====================================================================== -->
 <style>
   :root{
+    /* Colors */
+    --navy:#14284a;            /* dark blue header */
+    --navy-2:#1b3560;          /* lighter end of the header gradient */
+    --accent:#1f3a5f;          /* links and buttons */
+    --accent-hover:#16304f;
     --bg:#ffffff; --alt:#f7f6f3; --text:#1b1d21; --muted:#5d6470; --line:#e3e1dc;
-    --accent:#1f3a5f; --accent-hover:#16304f;
-    --navy:#14284a; --navy-2:#1b3560; --on-navy:#ffffff; --on-navy-muted:#b9c5da; --navy-line:rgba(255,255,255,.16);
+    --on-navy:#ffffff; --on-navy-muted:#b9c5da; --navy-line:rgba(255,255,255,.16);
+    /* Space between sections */
+    --section-space:120px;
+    /* Fonts */
     --serif:'Source Serif 4',Georgia,serif; --sans:'Inter',system-ui,-apple-system,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -21,21 +81,21 @@
   a:hover{text-decoration:underline}
   .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
 
-  /* Nav (dark, continuous with the header) */
+  /* Navigation bar */
   nav{position:sticky;top:0;z-index:10;background:var(--navy);border-bottom:1px solid var(--navy-line)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-  nav .name{font-family:var(--serif);font-weight:600;font-size:18px;color:var(--on-navy)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:24px}
+  nav .name{font-family:var(--serif);font-weight:600;font-size:18px;color:var(--on-navy);white-space:nowrap}
   nav .name:hover{text-decoration:none}
-  nav ul{display:flex;gap:22px;list-style:none;font-size:14px}
-  nav ul a{color:var(--on-navy-muted)} nav ul a:hover{color:var(--on-navy);text-decoration:none}
-  @media(max-width:920px){nav ul{display:none}}
+  nav ul{display:flex;gap:18px;list-style:none;font-size:13.5px}
+  nav ul a{color:var(--on-navy-muted);white-space:nowrap} nav ul a:hover{color:var(--on-navy);text-decoration:none}
+  @media(max-width:1060px){nav ul{display:none}}
 
-  /* Header: dark blue band with hero and stats */
+  /* Header */
   header.hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);color:var(--on-navy);padding:80px 0 0}
   .hero-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:56px;align-items:center}
   .eyebrow{color:var(--on-navy-muted);font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
   h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,4.2vw,46px);line-height:1.15;margin:16px 0 22px;letter-spacing:-.01em}
-  .lede{color:var(--on-navy-muted);font-size:18px;max-width:600px}
+  .lede{color:var(--on-navy-muted);font-size:18px;max-width:620px}
   .meta{margin-top:18px;color:var(--on-navy-muted);font-size:14px}
   .btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
   .btn{padding:10px 20px;border-radius:4px;border:1px solid var(--line);color:var(--text);font-weight:500;font-size:14px;background:#fff}
@@ -49,36 +109,42 @@
   .headshot{width:100%;max-width:280px;aspect-ratio:1;border-radius:50%;object-fit:cover;justify-self:end;border:4px solid rgba(255,255,255,.85)}
   @media(max-width:800px){.hero-grid{grid-template-columns:1fr}.headshot{max-width:180px;order:-1;justify-self:start}}
 
-  /* Stats, inside the header band */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--navy-line);margin-top:64px}
+  /* Big numbers */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--navy-line);margin-top:64px}
   .stat{padding:28px 24px 32px 0}
   .stat + .stat{padding-left:24px;border-left:1px solid var(--navy-line)}
-  .stat b{display:block;font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.1;margin-bottom:6px;color:var(--on-navy)}
-  .stat span{color:var(--on-navy-muted);font-size:14px;line-height:1.5;display:block}
-  @media(max-width:800px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){padding-left:0;border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--navy-line)}}
+  .stat b{display:block;font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.1;margin-bottom:6px;color:var(--on-navy)}
+  .stat span{color:var(--on-navy-muted);font-size:14.5px;line-height:1.5;display:block;max-width:260px}
+  @media(max-width:640px){.stats{grid-template-columns:1fr}.stat + .stat{padding-left:0;border-left:0;border-top:1px solid var(--navy-line)}}
 
   /* Sections */
-  section{padding:84px 0}
+  section{padding:var(--section-space) 0}
   section.alt{background:var(--alt)}
+  section + section{border-top:1px solid var(--line)}
   .label{color:var(--muted);font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
-  h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3vw,34px);line-height:1.2;margin:10px 0 16px;max-width:780px;letter-spacing:-.01em}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3vw,34px);line-height:1.2;margin:10px 0 16px;max-width:800px;letter-spacing:-.01em}
+  h2.long{font-size:clamp(22px,2.4vw,28px);line-height:1.3}
   .intro{color:var(--muted);max-width:720px;margin-bottom:40px;font-size:17px}
-  .subhead{font-family:var(--serif);font-weight:600;font-size:22px;margin:64px 0 8px}
+  .subhead{font-family:var(--serif);font-weight:600;font-size:22px;margin:72px 0 8px}
   .subhead + .intro{margin-bottom:32px}
 
   /* Cards */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;margin-top:32px}
+  .intro + .grid{margin-top:0}
   .card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:24px;display:flex;flex-direction:column}
   .tag{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
   .card h3{font-family:var(--serif);font-weight:600;font-size:20px;margin:8px 0 10px;line-height:1.3}
   .card p{color:var(--muted);font-size:15px;flex:1}
   .card a.more{margin-top:18px;font-weight:500;font-size:14px}
+  .card.placeholder{min-height:180px;justify-content:center;align-items:center;text-align:center;border-style:dashed;background:transparent}
+  .card.placeholder h3{color:var(--muted);margin:0}
   .thumb{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:4px;margin-bottom:18px;border:1px solid var(--line);background:#f2f2f2}
   .cover{width:150px;aspect-ratio:3/4;object-fit:cover;border-radius:2px;margin-bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+  .brief-cover{width:150px;aspect-ratio:8.5/11;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:2px;margin-bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,.10);background:#f2f2f2}
   .video{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;margin-bottom:18px;background:#000}
   .zoom{cursor:zoom-in}
 
-  /* Blog post graphic: identical small banner on every post */
+  /* Small blue banner at the top of each blog post card */
   .post-art{display:flex;align-items:center;gap:12px;height:76px;padding:0 18px;margin:-24px -24px 20px;border-radius:6px 6px 0 0;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff}
   .post-art svg{width:30px;height:30px;flex:none;fill:none;stroke:#9fc0f0;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
   .post-art span{font-size:13px;font-weight:500;color:var(--on-navy-muted)}
@@ -91,19 +157,19 @@
   .job b{display:block;font-weight:600} .job span{color:var(--muted);font-size:15px}
   @media(max-width:600px){.job{grid-template-columns:1fr;gap:2px}}
 
-  /* Astrophotography: every item uses the same panel */
+  /* Astrophotography: image and details on the left, description on the right */
   .astro{display:grid;gap:40px}
   .astro-item{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px}
   .astro-img img{width:100%;display:block;border-radius:4px;background:#000}
   .astro-text h3{font-family:var(--serif);font-weight:600;font-size:24px;margin-bottom:14px;line-height:1.25}
   .astro-text p{font-family:var(--serif);font-size:17px;margin-bottom:14px}
-  .specs{display:grid;grid-template-columns:max-content 1fr;gap:4px 18px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5}
+  .specs{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin-top:16px;font-size:13.5px;line-height:1.5}
   .specs dt{color:var(--muted);font-weight:500}
   .specs dd{color:var(--text)}
-  .copy{font-size:12px;color:var(--muted);margin-top:14px;font-style:italic}
+  .copy{font-size:12px;color:var(--muted);margin-top:12px;font-style:italic}
   @media(max-width:800px){.astro-item{grid-template-columns:1fr;gap:20px;padding:20px}}
 
-  /* Lightbox */
+  /* Full-screen image viewer */
   #lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out}
   #lb img{max-width:94vw;max-height:94vh}
 
@@ -112,7 +178,9 @@
 </head>
 <body>
 
-<!-- Icons used in the blog post banners -->
+<!-- Icons for the blog post banners. To use one in a card, write its name
+     after the # sign, like <use href="#i-chip"/>. Available icons:
+     i-chip, i-restore, i-db, i-shield, i-layers, i-find, i-bolt -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
   <symbol id="i-restore" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></symbol>
@@ -123,12 +191,23 @@
   <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
 </svg>
 
+
+<!-- ##########################################################################
+     PAGE CONTENT STARTS HERE
+     ########################################################################## -->
+
+
+<!-- ==========================================================================
+     SECTION: NAVIGATION BAR (links across the top)
+     Each link's href="#..." must match a section's id="..." further down.
+     ========================================================================== -->
 <nav>
   <div class="wrap">
     <a class="name" href="#top">Michael Kieran</a>
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#writing">Writing</a></li>
+      <li><a href="#agentic-ai">Agentic AI</a></li>
       <li><a href="#relationships">Relationships</a></li>
       <li><a href="#enablement">Enablement</a></li>
       <li><a href="#published">Published</a></li>
@@ -140,60 +219,137 @@
   </div>
 </nav>
 
-<!-- ============ HEADER (dark blue, includes the big numbers) ============ -->
+
+<!-- ==========================================================================
+     SECTION: HEADER (dark blue area with headline, photo, and big numbers)
+     ========================================================================== -->
 <header class="hero" id="top">
   <div class="wrap">
     <div class="hero-grid">
       <div>
+
+        <!-- Small line above the headline -->
         <div class="eyebrow">Product Marketing · AI Infrastructure · Partner GTM</div>
-        <h1>Marketing the storage and memory layer of the AI stack.</h1>
-        <p class="lede">High-performance object storage, GPU-accelerated inference, and KV cache for AI factories. I lead messaging and GTM for IBM Storage Scale and manage the IBM Storage–NVIDIA marketing relationship, after a career that started in technology journalism.</p>
+
+        <!-- Headline -->
+        <h1>Product marketing for storage and AI infrastructure.</h1>
+
+        <!-- Paragraph below the headline -->
+        <p class="lede">I lead marketing and GTM for IBM Storage Scale (distributed file and object storage for AI and high-performance computing), develop messaging for IBM Fusion (AI infrastructure), and manage the IBM Storage–NVIDIA marketing relationship.</p>
+
+        <!-- Small line with role and location -->
         <div class="meta">Product Marketing at IBM · San Francisco Bay Area</div>
+
+        <!-- Buttons -->
         <div class="btns">
           <a class="btn primary" href="https://www.linkedin.com/in/michaelkieran/">LinkedIn</a>
           <a class="btn" href="mailto:mkieran@mrkieran.com">Email</a>
         </div>
+
       </div>
+
+      <!-- Headshot photo -->
       <img class="headshot" src="Assets/michael-kieran-profile-cropped.jpg" alt="Michael Kieran">
     </div>
+
+    <!-- BIG NUMBERS: <b> is the large text, <span> is the small text under it -->
     <div class="stats">
-      <div class="stat"><b>1 Emmy</b><span>Award for science &amp; technology writing for educational television</span></div>
-      <div class="stat"><b>4 books</b><span>On digital color, including Photoshop color correction</span></div>
-      <div class="stat"><b>400%</b><span>Corporate blog page-view growth in 24 months (Nimble Storage)</span></div>
-      <div class="stat"><b>0 → 20K+</b><span>Monthly social engagements, built from scratch</span></div>
+      <div class="stat">
+        <b>100s</b>
+        <span>Of newspaper and magazine articles</span>
+      </div>
+      <div class="stat">
+        <b>4 books</b>
+        <span>On digital color, including Photoshop Color Correction</span>
+      </div>
+      <div class="stat">
+        <b>1 Emmy</b>
+        <span>For science and technology writing for educational television</span>
+      </div>
     </div>
+
   </div>
 </header>
 
-<!-- ============ ABOUT ============ -->
+
+<!-- ==========================================================================
+     SECTION: ABOUT
+     ========================================================================== -->
 <section id="about" class="about alt">
   <div class="wrap">
+
     <div class="label">About</div>
     <h2>From technology reporter to AI infrastructure storyteller.</h2>
-    <p>I started my career as a technology reporter at The Globe and Mail in Toronto, after studying physics and astronomy at the University of Toronto. Later I won an Emmy for science and technology writing for educational television, and wrote four books on digital color.</p>
-    <p>From there I moved into enterprise infrastructure, including several years as a technical marketing engineer at NetApp, writing content that helped buyers, sellers, SEs, and channel partners understand storage area networks.</p>
-    <p>Today I lead messaging and go-to-market for IBM Storage Scale, one of the leading file and object storage platforms for HPC and AI workloads, as part of the IBM Fusion AI team. I manage the marketing relationship between IBM Storage and NVIDIA, and I work with IBM Storage CTO Vincent Hsu on his blog, on topics from agentic AI and KV cache to post-quantum cryptography.</p>
 
+    <p>I started my career as a technology reporter at The Globe and Mail in Toronto, after studying physics and astronomy at the University of Toronto. Later I won an Emmy for science and technology writing for educational television, and wrote four books on digital color.</p>
+
+    <p>From there I moved into enterprise infrastructure, including several years as a technical marketing engineer at NetApp, writing content that helped buyers, sellers, SEs, and channel partners understand storage area networks.</p>
+
+    <p>Today I lead marketing and go-to-market for IBM Storage Scale, one of the leading file and object storage platforms for HPC and AI workloads, as part of the IBM Fusion AI team. I manage the marketing relationship between IBM Storage and NVIDIA, and I work with IBM Storage CTO Vincent Hsu on his blog, on topics from agentic AI and KV cache to post-quantum cryptography.</p>
+
+    <!-- CAREER TIMELINE: one "job" block per role -->
     <div class="timeline">
-      <div class="job"><div class="when">2023 – Present</div><div><b>IBM — Global Marketing Manager, Storage for Data &amp; AI</b><span>Lead messaging and GTM for IBM Storage Scale; manage the IBM Storage–NVIDIA marketing relationship.</span></div></div>
-      <div class="job"><div class="when">2022 – 2023</div><div><b>IBM — Senior Marketing Manager, Data Resilience</b><span>Data protection software, flash, tape, and storage-as-a-service. Launched the IBM Diamondback tape system.</span></div></div>
-      <div class="job"><div class="when">2020 – 2021</div><div><b>Pure Storage — Senior Product Marketing Manager</b><span>Messaging guides, launch collateral, and content production for multiple launches.</span></div></div>
-      <div class="job"><div class="when">2017 – 2020</div><div><b>NetApp — Senior Technical Marketing Engineer</b><span>SAN content for buyers, sales, SEs, and channel partners; created the NVMe Modern SAN Primer.</span></div></div>
-      <div class="job"><div class="when">2012 – 2016</div><div><b>Nimble Storage — Marketing Director; Sr. Manager &amp; Manager, Social Marketing</b><span>Built social from zero to 20K+ monthly engagements; grew the corporate blog 400%; led social strategy in the run-up to HPE's $1.1B acquisition.</span></div></div>
-      <div class="job"><div class="when">2010 – 2012</div><div><b>Gigya — Client Services Manager, Marketing Strategy &amp; Execution</b><span>Designed and ran global social marketing strategies for clients, growing followers, registrations, conversions, content syndication, and referrals.</span></div></div>
-      <div class="job"><div class="when">Earlier</div><div><b>Author &amp; writer</b><span>Emmy Award for science and technology writing for educational television; author of four books on digital color; articles for Macworld, Publish, EC&amp;I, and other magazines.</span></div></div>
-      <div class="job"><div class="when">Where it started</div><div><b>The Globe and Mail — Technology Reporter</b><span>Toronto. Studied physics and astronomy at the University of Toronto.</span></div></div>
+
+      <div class="job">
+        <div class="when">2023 – Present</div>
+        <div><b>IBM — Global Marketing Manager, Storage for Data &amp; AI</b><span>Lead marketing and GTM for IBM Storage Scale; develop messaging for IBM Fusion; manage the IBM Storage–NVIDIA marketing relationship.</span></div>
+      </div>
+
+      <div class="job">
+        <div class="when">2022 – 2023</div>
+        <div><b>IBM — Senior Marketing Manager, Data Resilience</b><span>Data protection software, flash, tape, and storage-as-a-service. Launched the IBM Diamondback tape system.</span></div>
+      </div>
+
+      <div class="job">
+        <div class="when">2020 – 2021</div>
+        <div><b>Pure Storage — Senior Product Marketing Manager</b><span>Messaging guides, launch collateral, and content production for multiple launches.</span></div>
+      </div>
+
+      <div class="job">
+        <div class="when">2017 – 2020</div>
+        <div><b>NetApp — Senior Technical Marketing Engineer</b><span>SAN content for buyers, sales, SEs, and channel partners.</span></div>
+      </div>
+
+      <div class="job">
+        <div class="when">2012 – 2016</div>
+        <div><b>Nimble Storage — Marketing Director; Sr. Manager &amp; Manager, Social Marketing</b><span>Built social from zero to 20K+ monthly engagements; grew the corporate blog 400%; led social strategy in the run-up to HPE's $1.1B acquisition.</span></div>
+      </div>
+
+      <div class="job">
+        <div class="when">2010 – 2012</div>
+        <div><b>Gigya — Client Services Manager, Marketing Strategy &amp; Execution</b><span>Designed and ran global social marketing strategies for clients, growing followers, registrations, conversions, content syndication, and referrals.</span></div>
+      </div>
+
+      <div class="job">
+        <div class="when">Earlier</div>
+        <div><b>Author &amp; writer</b><span>Emmy Award for science and technology writing for educational television; author of four books on digital color; features for Macworld, Publish, EC&amp;I, and other publications.</span></div>
+      </div>
+
+      <div class="job">
+        <div class="when">Where it started</div>
+        <div><b>The Globe and Mail — Technology Reporter</b><span>Toronto. Studied physics and astronomy at the University of Toronto.</span></div>
+      </div>
+
     </div>
   </div>
 </section>
 
-<!-- ============ WRITING ============ -->
+
+<!-- ==========================================================================
+     SECTION: WRITING
+     Three groups: blog posts with Vincent, my own posts, and solution briefs.
+     ========================================================================== -->
 <section id="writing">
   <div class="wrap">
+
     <div class="label">Writing</div>
     <h2>Blog posts with IBM Storage CTO Vincent Hsu.</h2>
     <p class="intro">I collaborate with Vincent Hsu, IBM Fellow and CTO of IBM Storage, on his blog. We cover a wide range of topics, including agentic AI, KV cache and inference, data resilience, and AI infrastructure, often involving NVIDIA technologies. Our current project is on post-quantum cryptography.</p>
+
+    <!-- ---------- GROUP: Blog posts with Vincent (newest first) ---------- -->
     <div class="grid">
+
+      <!-- CARD START: Your AI Infrastructure Must Evolve -->
       <div class="card">
         <div class="post-art" aria-hidden="true"><svg><use href="#i-chip"/></svg><span>Moving data to GPUs</span></div>
         <div class="tag">Vincent Hsu · IBM Community · Dec 1, 2026</div>
@@ -201,6 +357,9 @@
         <p>As agentic and data-heavy workloads move closer to GPUs, performance depends on how quickly data reaches compute. Covers IBM Storage Scale System 6000 in NVIDIA's data processing reference architecture with GPUDirect Storage.</p>
         <a class="more" href="https://community.ibm.com/community/user/blogs/vincent-hsu/2026/12/01/your-ai-infrastructure-must-evolve">Read on IBM Community →</a>
       </div>
+      <!-- CARD END -->
+
+      <!-- CARD START: When AI Agents Go Rogue -->
       <div class="card">
         <div class="post-art" aria-hidden="true"><svg><use href="#i-restore"/></svg><span>Agentic AI and data recovery</span></div>
         <div class="tag">Vincent Hsu · IBM Community · Nov 3, 2026</div>
@@ -208,6 +367,9 @@
         <p>Extending agent safeguards down to the data layer: NVIDIA runtime enforcement paired with immutable snapshots, so data can be returned to a trusted state.</p>
         <a class="more" href="https://community.ibm.com/community/user/blogs/vincent-hsu/2026/11/03/when-ai-agents-go-rogue-can-your-data-recover">Read on IBM Community →</a>
       </div>
+      <!-- CARD END -->
+
+      <!-- CARD START: To Cut Infrastructure Costs, Put AI Context on Storage -->
       <div class="card">
         <div class="post-art" aria-hidden="true"><svg><use href="#i-db"/></svg><span>KV cache on storage</span></div>
         <div class="tag">Vincent Hsu · IBM Community · Oct 15, 2026</div>
@@ -215,6 +377,9 @@
         <p>In a benchmark with NVIDIA, Supermicro, and Tensormesh, using IBM Storage Scale as an external KV cache tier cut host memory needs by 82% with nearly unchanged response times.</p>
         <a class="more" href="https://community.ibm.com/community/user/blogs/vincent-hsu/2026/10/15/to-cut-infrastructure-costs-put-ai-context-on-storage">Read on IBM Community →</a>
       </div>
+      <!-- CARD END -->
+
+      <!-- CARD START: If You Can't Trust the Agent -->
       <div class="card">
         <div class="post-art" aria-hidden="true"><svg><use href="#i-shield"/></svg><span>Agentic AI and trust</span></div>
         <div class="tag">Vincent Hsu · IBM Community · Oct 1, 2026</div>
@@ -222,6 +387,9 @@
         <p>Why controls for agentic AI belong in the infrastructure around the agent, with auditability, protection, and fast recovery built into the storage layer.</p>
         <a class="more" href="https://community.ibm.com/community/user/blogs/vincent-hsu/2026/10/01/if-you-cant-trust-the-agent-trust-the-infrastructure">Read on IBM Community →</a>
       </div>
+      <!-- CARD END -->
+
+      <!-- CARD START: In the Token Economy -->
       <div class="card">
         <div class="post-art" aria-hidden="true"><svg><use href="#i-layers"/></svg><span>A shared context layer</span></div>
         <div class="tag">Vincent Hsu · IBM Community · Mar 6, 2026</div>
@@ -229,6 +397,9 @@
         <p>Tokens and KV caches are usually discarded after each session. The case for a durable, shareable, governed context layer so context is created once and reused.</p>
         <a class="more" href="https://community.ibm.com/community/user/blogs/vincent-hsu/2026/03/06/storage-is-the-foundation-of-enterprise-ai">Read on IBM Community →</a>
       </div>
+      <!-- CARD END -->
+
+      <!-- CARD START: Is Your Enterprise AI Strategy Missing a Key Component? -->
       <div class="card">
         <div class="post-art" aria-hidden="true"><svg><use href="#i-find"/></svg><span>Content-aware storage</span></div>
         <div class="tag">Vincent Hsu · IBM Community · May 2025</div>
@@ -236,11 +407,16 @@
         <p>Why content-aware storage helps with scattered data sources, constantly changing information, growing inference caches, and consistent access controls.</p>
         <a class="more" href="https://community.ibm.com/community/user/blogs/vincent-hsu/2025/05/15/is-your-enterprise-ai-strategy-missing-a-component">Read on IBM Community →</a>
       </div>
+      <!-- CARD END -->
+
     </div>
 
+    <!-- ---------- GROUP: My own posts ---------- -->
     <h3 class="subhead">Under my own name</h3>
     <p class="intro">Posts I wrote on the storage technology behind AI workloads.</p>
     <div class="grid">
+
+      <!-- CARD START: Content-Aware Storage: Putting Data Intelligence to Work -->
       <div class="card">
         <div class="post-art" aria-hidden="true"><svg><use href="#i-find"/></svg><span>Content-aware storage</span></div>
         <div class="tag">Michael Kieran · IBM Community · Sep 23, 2026</div>
@@ -248,6 +424,9 @@
         <p>How pairing enterprise storage with AI can automatically tag, classify, and flag sensitive content, improving data quality and readiness for AI projects.</p>
         <a class="more" href="https://community.ibm.com/community/user/blogs/michael-kieran/2026/09/23/content-aware-storage-putting-data-intelligence-to">Read on IBM Community →</a>
       </div>
+      <!-- CARD END -->
+
+      <!-- CARD START: QLC Plus TLC -->
       <div class="card">
         <div class="post-art" aria-hidden="true"><svg><use href="#i-bolt"/></svg><span>QLC and TLC flash</span></div>
         <div class="tag">Michael Kieran · IBM Community · Sep 2, 2026</div>
@@ -255,6 +434,9 @@
         <p>Using high-density QLC for capacity workloads and TLC for write-intensive ones, with workload-aware placement that sends small random writes to TLC and large sequential I/O to QLC.</p>
         <a class="more" href="https://community.ibm.com/community/user/blogs/michael-kieran/2026/09/02/qlc-plus-tlc-a-smarter-flash-strategy-for-the-ai-e">Read on IBM Community →</a>
       </div>
+      <!-- CARD END -->
+
+      <!-- CARD START: Removing the AI Infrastructure Roadblock -->
       <div class="card">
         <div class="post-art" aria-hidden="true"><svg><use href="#i-layers"/></svg><span>AI platforms</span></div>
         <div class="tag">Michael Kieran · IBM Community · Apr 14, 2026</div>
@@ -262,117 +444,249 @@
         <p>How IBM Fusion, built on OpenShift, combines containers, storage, data services, and AI acceleration, and integrates with Red Hat AI, NVIDIA blueprints, and watsonx.data.</p>
         <a class="more" href="https://community.ibm.com/community/user/blogs/michael-kieran/2026/04/14/removing-the-ai-infrastructure-roadblock">Read on IBM Community →</a>
       </div>
+      <!-- CARD END -->
+
+    </div>
+
+    <!-- ---------- GROUP: Solution briefs ----------
+         Each card shows a picture of the brief's cover page. Upload the
+         pictures to the Assets folder with these exact names:
+           brief-content-aware-storage.png
+           brief-scale-system-6000.png
+           brief-fusion-ai.png
+         Until a picture is uploaded, that card simply shows no cover. -->
+    <h3 class="subhead">Solution briefs</h3>
+    <p class="intro">Briefs I developed for IBM Storage and IBM Fusion.</p>
+    <div class="grid">
+
+      <!-- CARD START: Solution brief - Content-Aware Storage with IBM Fusion -->
+      <div class="card">
+        <img class="brief-cover zoom" src="Assets/brief-content-aware-storage.png" alt="Cover of the IBM solution brief on Content-Aware Storage with IBM Fusion" loading="lazy" onerror="this.remove()">
+        <div class="tag">Solution brief · IBM Fusion</div>
+        <h3>Content-Aware Storage with IBM Fusion</h3>
+        <p>How Content-Aware Storage turns unstructured enterprise content into a continuously updated, governed knowledge base for RAG, semantic search, and agentic AI.</p>
+        <a class="more" href="https://www-api.ibm.com/adobe/assets/urn:aaid:aem:aebc78c0-d80f-4cbe-8773-4862ef89cb81/original/as/Fusion">Read the brief (PDF) →</a>
+      </div>
+      <!-- CARD END -->
+
+      <!-- CARD START: Solution brief - IBM Storage Scale System 6000 AI Data Platform -->
+      <div class="card">
+        <img class="brief-cover zoom" src="Assets/brief-scale-system-6000.png" alt="Cover of the IBM Storage Scale System 6000 AI Data Platform solution brief" loading="lazy" onerror="this.remove()">
+        <div class="tag">Solution brief · IBM Storage Scale</div>
+        <h3>IBM Storage Scale System 6000 AI Data Platform</h3>
+        <p>How the AI Data Platform, with content-aware storage and integrated NVIDIA GPU acceleration, lets AI work with live, governed enterprise data in place for training, RAG, and inference.</p>
+        <a class="more" href="https://www.ibm.com/downloads/documents/us-en/16951efbfd37512c">Read the brief (PDF) →</a>
+      </div>
+      <!-- CARD END -->
+
+      <!-- CARD START: Solution brief - IBM Fusion AI -->
+      <div class="card">
+        <img class="brief-cover zoom" src="Assets/brief-fusion-ai.png" alt="Cover of the IBM Fusion AI solution brief" loading="lazy" onerror="this.remove()">
+        <div class="tag">Solution brief · IBM Fusion</div>
+        <h3>IBM Fusion AI</h3>
+        <p>An OpenShift-based platform for deploying AI infrastructure quickly, covering RAG data pipelines, Red Hat AI, NVIDIA AI blueprints, and integration with watsonx.data.</p>
+        <a class="more" href="https://www.ibm.com/downloads/documents/us-en/15db523482420b50">Read the brief (PDF) →</a>
+      </div>
+      <!-- CARD END -->
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ==========================================================================
+     SECTION: AGENTIC AI
+     Placeholder cards for now. To fill one in, replace the whole card with a
+     copy of a blog post card from the Writing section and edit it.
+     ========================================================================== -->
+<section id="agentic-ai" class="alt">
+  <div class="wrap">
+
+    <div class="label">Agentic AI</div>
+    <h2>Agentic AI.</h2>
+
+    <div class="grid">
+
+      <!-- CARD START: Agentic AI placeholder 1 -->
+      <div class="card placeholder">
+        <h3>Coming soon</h3>
+      </div>
+      <!-- CARD END -->
+
+      <!-- CARD START: Agentic AI placeholder 2 -->
+      <div class="card placeholder">
+        <h3>Coming soon</h3>
+      </div>
+      <!-- CARD END -->
+
+      <!-- CARD START: Agentic AI placeholder 3 -->
+      <div class="card placeholder">
+        <h3>Coming soon</h3>
+      </div>
+      <!-- CARD END -->
+
     </div>
   </div>
 </section>
 
-<!-- ============ RELATIONSHIPS ============ -->
-<section id="relationships" class="alt">
+
+<!-- ==========================================================================
+     SECTION: RELATIONSHIPS
+     ========================================================================== -->
+<section id="relationships">
   <div class="wrap">
+
     <div class="label">Relationships</div>
     <h2>The partnerships behind the work.</h2>
     <p class="intro">Much of my job is working with partners and technical leaders to turn joint engineering into a joint message.</p>
+
     <div class="grid">
+
+      <!-- CARD START: NVIDIA -->
       <div class="card">
         <div class="tag">Partner</div>
         <h3>NVIDIA</h3>
         <p>I manage the relationship between IBM Storage and NVIDIA, aligning joint messaging for AI factories, GPU-accelerated inference, and storage for AI workloads.</p>
       </div>
+      <!-- CARD END -->
+
+      <!-- CARD START: Vincent Hsu -->
       <div class="card">
         <div class="tag">Executive partnership</div>
         <h3>Vincent Hsu, IBM Fellow and CTO, IBM Storage</h3>
         <p>I'm Vincent's writing partner and the ghostwriter for his blog posts. The expertise and point of view are his; I help shape them for business and technical readers.</p>
       </div>
+      <!-- CARD END -->
+
+      <!-- CARD START: IBM · NVIDIA · Supermicro -->
       <div class="card">
         <div class="tag">Joint solution</div>
         <h3>IBM · NVIDIA · Supermicro</h3>
         <p>A KV cache high-performance platform for large-scale AI inference, combining Supermicro Petascale all-flash servers with IBM Storage Scale and NVIDIA technology.</p>
-        <a class="more" href="#">Learn more →</a> <!-- TODO: link -->
+        <!-- TO DO: put the real link inside the quotation marks below -->
+        <a class="more" href="#">Learn more →</a>
       </div>
+      <!-- CARD END -->
+
     </div>
   </div>
 </section>
 
-<!-- ============ SALES ENABLEMENT ============ -->
-<section id="enablement">
+
+<!-- ==========================================================================
+     SECTION: SALES ENABLEMENT
+     ========================================================================== -->
+<section id="enablement" class="alt">
   <div class="wrap">
+
     <div class="label">Sales Enablement</div>
     <h2>Content for sellers and partners.</h2>
     <p class="intro">Since my years as a technical marketing engineer, I've written content for sellers, solutions engineers, and channel partners.</p>
+
+    <!-- TO DO: replace these with real enablement pieces and links -->
     <div class="grid">
-      <!-- TODO: replace with real enablement pieces (decks, battlecards, videos, workshops) -->
+
+      <!-- CARD START: Launch messaging guides -->
       <div class="card">
         <div class="tag">Messaging guide</div>
         <h3>Launch messaging guides</h3>
         <p>Single-source-of-truth messaging that keeps launches consistent across sales, partners, and regions.</p>
         <a class="more" href="#">View sample →</a>
       </div>
+      <!-- CARD END -->
+
+      <!-- CARD START: SAN enablement -->
       <div class="card">
         <div class="tag">Field content</div>
         <h3>SAN enablement for sellers &amp; partners</h3>
         <p>Content built around the questions buyers, salespeople, SEs, and channel partners were asking.</p>
         <a class="more" href="#">View →</a>
       </div>
+      <!-- CARD END -->
+
+      <!-- CARD START: NVIDIA joint enablement -->
       <div class="card">
         <div class="tag">Placeholder</div>
         <h3>NVIDIA joint enablement</h3>
         <p>Description to come.</p>
         <a class="more" href="#">View →</a>
       </div>
+      <!-- CARD END -->
+
     </div>
   </div>
 </section>
 
-<!-- ============ PUBLISHED WORKS ============ -->
-<section id="published" class="alt">
+
+<!-- ==========================================================================
+     SECTION: PUBLICATIONS
+     ========================================================================== -->
+<section id="published">
   <div class="wrap">
+
     <div class="label">Publications</div>
-    <h2>Books, journalism, primers, and bylines.</h2>
-    <p class="intro">As a technology reporter at The Globe and Mail, I wrote well over a hundred newspaper articles. I've also written for Macworld, Publish, EC&amp;I, and other publications.</p>
+    <h2 class="long">In addition to writing hundreds of articles as a technology reporter, I've also written features for Macworld, Publish, EC&amp;I, and other publications.</h2>
+
     <div class="grid">
+
+      <!-- CARD START: Four books on digital color -->
       <div class="card">
         <img class="cover zoom" src="Assets/pcc-book-cover.png" alt="Photoshop Color Correction book cover">
         <div class="tag">Books · Author</div>
         <h3>Four books on digital color</h3>
         <p>I'm the author of four books on digital color and color reproduction. <em>Photoshop Color Correction</em>, shown here, is one of them.</p>
-        <!-- TODO: optionally list the other three titles -->
       </div>
+      <!-- CARD END -->
+
+      <!-- CARD START: Grace Hopper interview -->
       <div class="card">
         <img class="thumb zoom" src="Assets/grace-hopper.jpg" alt="Grandma Cobol looking into future, by Michael Kieran, The Globe and Mail, April 22, 1983" loading="lazy">
         <div class="tag">The Globe and Mail · April 22, 1983</div>
         <h3>Grandma Cobol looking into future</h3>
         <p>My interview with computing pioneer Grace Hopper, the U.S. Navy captain behind COBOL, during her visit to Toronto to talk about the role of people in the computer age.</p>
       </div>
-      <!-- Voyager 2 card: stays hidden until Assets/voyager-saturn.jpg exists. Edit the title, date, and text to match the article. -->
+      <!-- CARD END -->
+
+      <!-- CARD START: Voyager 2 at Saturn
+           This card stays hidden until Assets/voyager-saturn.jpg is uploaded.
+           Edit the date, title, and description to match the article. -->
       <div class="card">
         <img class="thumb zoom" src="Assets/voyager-saturn.jpg" alt="Michael Kieran's Globe and Mail coverage of the Voyager 2 flyby of Saturn" loading="lazy" onerror="this.closest('.card').remove()">
         <div class="tag">The Globe and Mail · 1981</div>
         <h3>Voyager 2 at Saturn</h3>
         <p>My coverage of the Voyager 2 spacecraft's flyby of Saturn.</p>
       </div>
-      <div class="card">
-        <div class="tag">Technical report · NetApp</div>
-        <h3>NVMe Modern SAN Primer</h3>
-        <p>A primer on NVMe and how it reshapes modern storage area networks.</p>
-        <a class="more" href="#">Read →</a> <!-- TODO: link or upload PDF to Assets/ -->
-      </div>
+      <!-- CARD END -->
+
+      <!-- CARD START: Trade-media articles -->
       <div class="card">
         <div class="tag">Bylines</div>
         <h3>Trade-media articles</h3>
         <p>Developed and edited bylined articles for TechTarget, CIO, DataCenterKnowledge, and other trade publications.</p>
-        <a class="more" href="#">See examples →</a> <!-- TODO: links -->
       </div>
+      <!-- CARD END -->
+
     </div>
   </div>
 </section>
 
-<!-- ============ VIDEOS & TALKS ============ -->
-<section id="talks">
+
+<!-- ==========================================================================
+     SECTION: VIDEOS & TALKS
+     To add a YouTube video, copy a card and change the video ID (the part
+     after "embed/" and after "v=") in both places.
+     ========================================================================== -->
+<section id="talks" class="alt">
   <div class="wrap">
+
     <div class="label">Videos &amp; Talks</div>
     <h2>On the lightboard and on camera.</h2>
     <p class="intro">Two IBM Technology lightboard videos on content-aware storage and retrieval-augmented generation.</p>
+
     <div class="grid">
+
+      <!-- CARD START: What is Content-Aware Storage? -->
       <div class="card">
         <iframe class="video" src="https://www.youtube-nocookie.com/embed/6862BFYBe9M" title="What is Content-Aware Storage? Unlocking AI's Potential with RAG" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
         <div class="tag">Lightboard · IBM Technology</div>
@@ -380,58 +694,82 @@
         <p>How content-aware storage makes enterprise data ready for retrieval-augmented generation.</p>
         <a class="more" href="https://www.youtube.com/watch?v=6862BFYBe9M">Watch on YouTube →</a>
       </div>
+      <!-- CARD END -->
+
+      <!-- CARD START: Content-Aware Storage: Powering AI Agents -->
       <div class="card">
-        <iframe class="video" src="https://www.youtube-nocookie.com/embed/cyMdBK8oEYc" title="Content-Aware Storage: Powering AI Agents & Assistants with RAG" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        <iframe class="video" src="https://www.youtube-nocookie.com/embed/cyMdBK8oEYc" title="Content-Aware Storage: Powering AI Agents &amp; Assistants with RAG" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
         <div class="tag">Lightboard · IBM Technology</div>
         <h3>Content-Aware Storage: Powering AI Agents &amp; Assistants with RAG</h3>
         <p>How content-aware storage feeds AI agents and assistants the context they need.</p>
         <a class="more" href="https://www.youtube.com/watch?v=cyMdBK8oEYc">Watch on YouTube →</a>
       </div>
+      <!-- CARD END -->
+
     </div>
   </div>
 </section>
 
-<!-- ============ TECHNICAL ============ -->
-<section id="technical" class="alt">
+
+<!-- ==========================================================================
+     SECTION: TECHNICAL BACKGROUND
+     ========================================================================== -->
+<section id="technical">
   <div class="wrap">
+
     <div class="label">Technical Background</div>
     <h2>The technology I work with.</h2>
-    <div class="grid" style="margin-top:32px">
+
+    <div class="grid">
+
+      <!-- CARD START: Inference, KV cache & AI factories -->
       <div class="card">
         <div class="tag">AI infrastructure</div>
         <h3>Inference, KV cache &amp; AI factories</h3>
         <p>Persistent KV cache, content-aware storage, high-performance file and object storage, and GPU-accelerated pipelines for large-scale inference and RAG.</p>
       </div>
+      <!-- CARD END -->
+
+      <!-- CARD START: From SAN and NVMe to QLC flash -->
       <div class="card">
         <div class="tag">Storage</div>
         <h3>From SAN and NVMe to QLC flash</h3>
         <p>SAN, NVMe, all-flash and QLC systems, tape, data protection, and S3-compatible object storage.</p>
       </div>
+      <!-- CARD END -->
+
+      <!-- CARD START: Physics, astronomy & journalism -->
       <div class="card">
         <div class="tag">Science</div>
         <h3>Physics, astronomy &amp; journalism</h3>
         <p>Studied physics and astronomy at the University of Toronto, then covered technology for The Globe and Mail.</p>
       </div>
+      <!-- CARD END -->
+
     </div>
   </div>
 </section>
 
-<!-- ============ ASTROPHOTOGRAPHY ============ -->
-<section id="astro">
+
+<!-- ==========================================================================
+     SECTION: ASTROPHOTOGRAPHY
+     Each image is one "astro-item". Left side: the image, then the exposure
+     details. Right side: the title and description.
+     To add an image, copy everything from "IMAGE START" to "IMAGE END".
+     ========================================================================== -->
+<section id="astro" class="alt">
   <div class="wrap">
+
     <div class="label">Astrophotography</div>
     <h2>Images of the night sky, and the physics behind them.</h2>
     <p class="intro">I photograph deep-sky objects and write about the astrophysics behind each image. Click any image to view it full-screen.</p>
 
     <div class="astro">
 
+      <!-- IMAGE START: The Hidden Galaxy — IC 342 -->
       <article class="astro-item">
-        <div class="astro-img"><img class="zoom" src="Assets/spiral-galaxy.jpg" alt="The Hidden Galaxy, IC 342" loading="lazy"></div>
-        <div class="astro-text">
-          <h3>The Hidden Galaxy — IC 342</h3>
-          <p>IC 342 is a large spiral galaxy in the northern constellation Camelopardalis (the Giraffe), roughly 11 million light-years away, making it one of the nearest spirals beyond our Local Group. We see it almost perfectly face-on, with loose, patchy arms winding out from a bright core.</p>
-          <p>It's called the Hidden Galaxy because it lies only about 10 degrees from the plane of the Milky Way, so we see it through a thick veil of our own galaxy's dust, gas, and foreground stars. That dust dims its light; otherwise it would be one of the most prominent galaxies in the northern sky. Dust grains scatter blue light more strongly than red (the same reason the setting Sun looks orange), so the galaxy's light reaches us redder than it truly is.</p>
-          <p>At IC 342's heart is a compact starburst, a region forming new stars at a furious rate around a dense nuclear star cluster, with little sign of an actively feeding supermassive black hole. Instead, its most dramatic black holes lie in the galactic disk itself: two ultraluminous X-ray sources, each shining hundreds of thousands of times brighter than the Sun in X-rays alone.</p>
+        <div class="astro-img">
+          <img class="zoom" src="Assets/spiral-galaxy.jpg" alt="The Hidden Galaxy, IC 342" loading="lazy">
           <dl class="specs">
             <dt>Telescope</dt><dd>Stellarvue SVX102T-R, 102 mm, 714 mm at f/7</dd>
             <dt>Camera</dt><dd>ZWO ASI2600MM Pro, Antlia LRGB filters</dd>
@@ -441,15 +779,19 @@
           </dl>
           <div class="copy">Image and text © 2026 Michael Kieran. All rights reserved.</div>
         </div>
-      </article>
-
-      <article class="astro-item">
-        <div class="astro-img"><img class="zoom" src="Assets/ghost-nebula.jpg" alt="The Ghost Nebula, Sh2-136" loading="lazy"></div>
         <div class="astro-text">
-          <h3>Ghost Nebula — Sh2-136</h3>
-          <p>The Ghost Nebula is a faint, eerie cloud of dust in the constellation Cepheus, about 1,400 light-years away. A fitting subject for October, the Ghost is well placed high in the northern sky on autumn evenings.</p>
-          <p>Unlike glowing emission nebulae that produce their own light, the Ghost is a reflection nebula. It contains a few young stars, but they're not hot enough to ionize the surrounding gas. As a result, the Ghost shines by starlight reflected off tiny dust grains, giving it a dim, brownish-gray, smoky appearance. It's captured here through a luminance filter, which records the full range of visible light as shades of gray.</p>
-          <p>The dust grains are made of silicates, carbon, and ice, and are about the size of the particles in cigarette smoke. Beyond its spooky looks, the Ghost Nebula is scientifically interesting because it's a stellar nursery. Its dense, dark core is a Bok globule, a collapsing pocket of gas and dust where new stars are forming. Longer exposures reveal jets from an embedded protostar, literally a star in the process of being born.</p>
+          <h3>The Hidden Galaxy — IC 342</h3>
+          <p>IC 342 is a large spiral galaxy in the northern constellation Camelopardalis (the Giraffe), roughly 11 million light-years away, making it one of the nearest spirals beyond our Local Group. We see it almost perfectly face-on, with loose, patchy arms winding out from a bright core.</p>
+          <p>It's called the Hidden Galaxy because it lies only about 10 degrees from the plane of the Milky Way, so we see it through a thick veil of our own galaxy's dust, gas, and foreground stars. That dust dims its light; otherwise it would be one of the most prominent galaxies in the northern sky. Dust grains scatter blue light more strongly than red (the same reason the setting Sun looks orange), so the galaxy's light reaches us redder than it truly is.</p>
+          <p>At IC 342's heart is a compact starburst, a region forming new stars at a furious rate around a dense nuclear star cluster, with little sign of an actively feeding supermassive black hole. Instead, its most dramatic black holes lie in the galactic disk itself: two ultraluminous X-ray sources, each shining hundreds of thousands of times brighter than the Sun in X-rays alone.</p>
+        </div>
+      </article>
+      <!-- IMAGE END -->
+
+      <!-- IMAGE START: Ghost Nebula — Sh2-136 -->
+      <article class="astro-item">
+        <div class="astro-img">
+          <img class="zoom" src="Assets/ghost-nebula.jpg" alt="The Ghost Nebula, Sh2-136" loading="lazy">
           <dl class="specs">
             <dt>Telescope</dt><dd>Stellarvue SVX102T-R, 102 mm, 714 mm at f/7</dd>
             <dt>Camera</dt><dd>ZWO ASI2600MM Pro, Antlia luminance filter</dd>
@@ -459,15 +801,19 @@
           </dl>
           <div class="copy">Image and text © 2026 Michael Kieran. All rights reserved.</div>
         </div>
-      </article>
-
-      <article class="astro-item">
-        <div class="astro-img"><img class="zoom" src="Assets/milky-way-core.jpg" alt="The heart of the Milky Way over Sagittarius and Scorpius" loading="lazy"></div>
         <div class="astro-text">
-          <h3>The Heart of the Milky Way</h3>
-          <p>This wide-field view of the Milky Way shows the core of our home galaxy, centered on the constellations Sagittarius and Scorpius. The dark lanes are cold clouds of gas, mostly molecular hydrogen (H<sub>2</sub>), laden with dust that blocks the light from the dense star fields behind them.</p>
-          <p>The dust consists of sub-micron grains, mainly silicates and carbon compounds, that efficiently absorb and scatter visible light, a phenomenon astronomers call interstellar extinction. (Some of the light is absorbed and re-emitted as infrared radiation; the rest is scattered away from the original line of sight.)</p>
-          <p>The interstellar medium is so tenuous that a cubic centimeter of it might hold just a single atom, yet so vast that it stretches quadrillions of miles across our galaxy. It's shaped by supernova shock waves that blast and shred nearby gas, by stellar winds that carve cavities and compress material, and by magnetic fields that channel gas into elongated filaments. Together these forces produce the wispy, thread-like dark nebulae, which provide the raw fuel for future star formation.</p>
+          <h3>Ghost Nebula — Sh2-136</h3>
+          <p>The Ghost Nebula is a faint, eerie cloud of dust in the constellation Cepheus, about 1,400 light-years away. A fitting subject for October, the Ghost is well placed high in the northern sky on autumn evenings.</p>
+          <p>Unlike glowing emission nebulae that produce their own light, the Ghost is a reflection nebula. It contains a few young stars, but they're not hot enough to ionize the surrounding gas. As a result, the Ghost shines by starlight reflected off tiny dust grains, giving it a dim, brownish-gray, smoky appearance. It's captured here through a luminance filter, which records the full range of visible light as shades of gray.</p>
+          <p>The dust grains are made of silicates, carbon, and ice, and are about the size of the particles in cigarette smoke. Beyond its spooky looks, the Ghost Nebula is scientifically interesting because it's a stellar nursery. Its dense, dark core is a Bok globule, a collapsing pocket of gas and dust where new stars are forming. Longer exposures reveal jets from an embedded protostar, literally a star in the process of being born.</p>
+        </div>
+      </article>
+      <!-- IMAGE END -->
+
+      <!-- IMAGE START: The Heart of the Milky Way -->
+      <article class="astro-item">
+        <div class="astro-img">
+          <img class="zoom" src="Assets/milky-way-core.jpg" alt="The heart of the Milky Way over Sagittarius and Scorpius" loading="lazy">
           <dl class="specs">
             <dt>Camera</dt><dd>Canon EOS Ra</dd>
             <dt>Lens</dt><dd>Rokinon 24 mm at f/2.8</dd>
@@ -477,18 +823,22 @@
           </dl>
           <div class="copy">Image and text © 2026 Michael Kieran. All rights reserved.</div>
         </div>
-      </article>
-
-      <!-- ===== TEMPLATE for more images: copy everything between the dashed lines,
-           paste it above this comment, and remove the comment markers around it.
-      - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-      <article class="astro-item">
-        <div class="astro-img"><img class="zoom" src="Assets/FILENAME.jpg" alt="OBJECT NAME" loading="lazy"></div>
         <div class="astro-text">
-          <h3>Object Name — Catalog ID</h3>
-          <p>Paragraph 1</p>
-          <p>Paragraph 2</p>
-          <p>Paragraph 3</p>
+          <h3>The Heart of the Milky Way</h3>
+          <p>This wide-field view of the Milky Way shows the core of our home galaxy, centered on the constellations Sagittarius and Scorpius. The dark lanes are cold clouds of gas, mostly molecular hydrogen (H<sub>2</sub>), laden with dust that blocks the light from the dense star fields behind them.</p>
+          <p>The dust consists of sub-micron grains, mainly silicates and carbon compounds, that efficiently absorb and scatter visible light, a phenomenon astronomers call interstellar extinction. (Some of the light is absorbed and re-emitted as infrared radiation; the rest is scattered away from the original line of sight.)</p>
+          <p>The interstellar medium is so tenuous that a cubic centimeter of it might hold just a single atom, yet so vast that it stretches quadrillions of miles across our galaxy. It's shaped by supernova shock waves that blast and shred nearby gas, by stellar winds that carve cavities and compress material, and by magnetic fields that channel gas into elongated filaments. Together these forces produce the wispy, thread-like dark nebulae, which provide the raw fuel for future star formation.</p>
+        </div>
+      </article>
+      <!-- IMAGE END -->
+
+      <!-- TEMPLATE for a new image. Copy the lines between the two dashed
+           lines (not the dashed lines themselves), paste them just above this
+           note, and fill in your details.
+      - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+      <article class="astro-item">
+        <div class="astro-img">
+          <img class="zoom" src="Assets/FILENAME.jpg" alt="OBJECT NAME" loading="lazy">
           <dl class="specs">
             <dt>Telescope</dt><dd>...</dd>
             <dt>Camera</dt><dd>...</dd>
@@ -498,32 +848,52 @@
           </dl>
           <div class="copy">Image and text © YEAR Michael Kieran. All rights reserved.</div>
         </div>
+        <div class="astro-text">
+          <h3>Object Name — Catalog ID</h3>
+          <p>Paragraph 1</p>
+          <p>Paragraph 2</p>
+          <p>Paragraph 3</p>
+        </div>
       </article>
-      - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+      - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
       -->
 
     </div>
   </div>
 </section>
 
-<!-- ============ CONTACT ============ -->
-<section id="contact" class="alt">
+
+<!-- ==========================================================================
+     SECTION: CONTACT
+     ========================================================================== -->
+<section id="contact">
   <div class="wrap">
+
     <div class="label">Contact</div>
     <h2>Let's talk.</h2>
     <p class="intro" style="margin-bottom:0">I'm happy to talk about AI infrastructure, enterprise storage, and writing about complex technology.</p>
+
     <div class="btns">
       <a class="btn primary" href="mailto:mkieran@mrkieran.com">mkieran@mrkieran.com</a>
       <a class="btn" href="https://www.linkedin.com/in/michaelkieran/">LinkedIn</a>
     </div>
+
   </div>
 </section>
 
+
+<!-- ==========================================================================
+     SECTION: FOOTER (bottom line of the page)
+     ========================================================================== -->
 <footer><div class="wrap">© 2026 Michael Kieran</div></footer>
 
+
+<!-- ##########################################################################
+     PAGE CONTENT ENDS HERE. The code below makes images open full-screen
+     when clicked. No need to edit it.
+     ########################################################################## -->
 <div id="lb"><img alt=""></div>
 <script>
-  // Click any image marked "zoom" to view it full-screen; click again or press Esc to close
   const lb=document.getElementById('lb'), lbImg=lb.querySelector('img');
   document.querySelectorAll('img.zoom').forEach(img=>{
     img.addEventListener('click',()=>{lbImg.src=img.src;lbImg.alt=img.alt;lb.style.display='flex';});
