@@ -53,7 +53,7 @@
 <meta name="description" content="Michael Kieran leads marketing and GTM for IBM Storage Scale, develops messaging for IBM Fusion, and manages the IBM Storage–NVIDIA marketing relationship. Emmy-winning writer, author, and astrophotographer.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- ======================================================================
      DESIGN SETTINGS (colors, fonts, spacing). No need to edit below here
@@ -72,7 +72,7 @@
     /* Space between sections */
     --section-space:120px;
     /* Fonts */
-    --serif:'Source Serif 4',Georgia,serif; --sans:'Inter',system-ui,-apple-system,sans-serif;
+    --sans:'Inter',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif; --serif:var(--sans); /* headings use the same sans-serif font */
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -82,19 +82,19 @@
   .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
 
   /* Navigation bar */
-  nav{position:sticky;top:0;z-index:10;background:var(--navy);border-bottom:1px solid var(--navy-line)}
+  nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:24px}
-  nav .name{font-family:var(--serif);font-weight:600;font-size:18px;color:var(--on-navy);white-space:nowrap}
+  nav .name{font-weight:700;font-size:17px;color:var(--text);white-space:nowrap;letter-spacing:-.01em}
   nav .name:hover{text-decoration:none}
   nav ul{display:flex;gap:18px;list-style:none;font-size:13.5px}
-  nav ul a{color:var(--on-navy-muted);white-space:nowrap} nav ul a:hover{color:var(--on-navy);text-decoration:none}
+  nav ul a{color:var(--muted);white-space:nowrap} nav ul a:hover{color:var(--text);text-decoration:none}
   @media(max-width:1060px){nav ul{display:none}}
 
   /* Header */
   header.hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);color:var(--on-navy);padding:80px 0 0}
   .hero-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:56px;align-items:center}
   .eyebrow{color:var(--on-navy-muted);font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
-  h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,4.2vw,46px);line-height:1.15;margin:16px 0 22px;letter-spacing:-.01em}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,4.2vw,46px);line-height:1.15;margin:16px 0 22px;letter-spacing:-.025em}
   .lede{color:var(--on-navy-muted);font-size:18px;max-width:620px}
   .meta{margin-top:18px;color:var(--on-navy-muted);font-size:14px}
   .btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
@@ -113,7 +113,7 @@
   .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--navy-line);margin-top:64px}
   .stat{padding:28px 24px 32px 0}
   .stat + .stat{padding-left:24px;border-left:1px solid var(--navy-line)}
-  .stat b{display:block;font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.1;margin-bottom:6px;color:var(--on-navy)}
+  .stat b{display:block;font-family:var(--serif);font-weight:700;letter-spacing:-.02em;font-size:38px;line-height:1.1;margin-bottom:6px;color:var(--on-navy)}
   .stat span{color:var(--on-navy-muted);font-size:14.5px;line-height:1.5;display:block;max-width:260px}
   @media(max-width:640px){.stats{grid-template-columns:1fr}.stat + .stat{padding-left:0;border-left:0;border-top:1px solid var(--navy-line)}}
 
@@ -122,11 +122,10 @@
   section.alt{background:var(--alt)}
   section + section{border-top:1px solid var(--line)}
   .label{color:var(--muted);font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
-  h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3vw,34px);line-height:1.2;margin:10px 0 16px;max-width:800px;letter-spacing:-.01em}
+  h2{font-family:var(--serif);font-weight:700;font-size:clamp(26px,3vw,34px);line-height:1.2;margin:10px 0 16px;max-width:800px;letter-spacing:-.02em}
   h2.long{font-size:clamp(22px,2.4vw,28px);line-height:1.3}
   .intro{color:var(--muted);max-width:720px;margin-bottom:40px;font-size:17px}
-  .subhead{font-family:var(--serif);font-weight:600;font-size:22px;margin:72px 0 8px}
-  .subhead + .intro{margin-bottom:32px}
+  .subhead{margin-top:96px}
 
   /* Cards */
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;margin-top:32px}
@@ -162,7 +161,7 @@
   .astro-item{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px}
   .astro-img img{width:100%;display:block;border-radius:4px;background:#000}
   .astro-text h3{font-family:var(--serif);font-weight:600;font-size:24px;margin-bottom:14px;line-height:1.25}
-  .astro-text p{font-family:var(--serif);font-size:17px;margin-bottom:14px}
+  .astro-text p{font-size:16px;margin-bottom:14px}
   .specs{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin-top:16px;font-size:13.5px;line-height:1.5}
   .specs dt{color:var(--muted);font-weight:500}
   .specs dd{color:var(--text)}
@@ -207,10 +206,10 @@
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#writing">Writing</a></li>
+      <li><a href="#enablement">Enablement</a></li>
       <li><a href="#agentic-ai">Agentic AI</a></li>
       <li><a href="#relationships">Relationships</a></li>
-      <li><a href="#enablement">Enablement</a></li>
-      <li><a href="#published">Published</a></li>
+      <li><a href="#published">Publications</a></li>
       <li><a href="#talks">Talks</a></li>
       <li><a href="#technical">Technical</a></li>
       <li><a href="#astro">Astrophotography</a></li>
@@ -281,11 +280,11 @@
     <div class="label">About</div>
     <h2>From technology reporter to AI infrastructure storyteller.</h2>
 
-    <p>I started my career as a technology reporter at The Globe and Mail in Toronto, after studying physics and astronomy at the University of Toronto. Later I won an Emmy for science and technology writing for educational television, and wrote four books on digital color.</p>
+    <p>I started my career as a technology reporter at The Globe and Mail in Toronto, after studying physics and astronomy at the University of Toronto. I won an Emmy for science and technology writing for educational television, and have written four books on digital color.</p>
 
     <p>From there I moved into enterprise infrastructure, including several years as a technical marketing engineer at NetApp, writing content that helped buyers, sellers, SEs, and channel partners understand storage area networks.</p>
 
-    <p>Today I lead marketing and go-to-market for IBM Storage Scale, one of the leading file and object storage platforms for HPC and AI workloads, as part of the IBM Fusion AI team. I manage the marketing relationship between IBM Storage and NVIDIA, and I work with IBM Storage CTO Vincent Hsu on his blog, on topics from agentic AI and KV cache to post-quantum cryptography.</p>
+    <p>Today I’m part of the IBM Fusion AI team, where I lead marketing and go-to-market for IBM Storage Scale, one of the leading file and object storage platforms for HPC and AI workloads. I manage the marketing relationship between IBM Storage and NVIDIA, and I work with IBM Storage CTO Vincent Hsu on his blog, on topics from agentic AI and KV cache to post-quantum cryptography.</p>
 
     <!-- CAREER TIMELINE: one "job" block per role -->
     <div class="timeline">
@@ -412,8 +411,8 @@
     </div>
 
     <!-- ---------- GROUP: My own posts ---------- -->
-    <h3 class="subhead">Under my own name</h3>
-    <p class="intro">Posts I wrote on the storage technology behind AI workloads.</p>
+    <h2 class="subhead">Some recent blog posts</h2>
+    <p class="intro">In addition to product launches and other tactical events, I love to write about the broader trends in AI and enterprise data storage technology.</p>
     <div class="grid">
 
       <!-- CARD START: Content-Aware Storage: Putting Data Intelligence to Work -->
@@ -448,15 +447,21 @@
 
     </div>
 
-    <!-- ---------- GROUP: Solution briefs ----------
-         Each card shows a picture of the brief's cover page. Upload the
-         pictures to the Assets folder with these exact names:
-           brief-content-aware-storage.png
-           brief-scale-system-6000.png
-           brief-fusion-ai.png
-         Until a picture is uploaded, that card simply shows no cover. -->
-    <h3 class="subhead">Solution briefs</h3>
-    <p class="intro">Briefs I developed for IBM Storage and IBM Fusion.</p>
+  </div>
+</section>
+
+
+<!-- ==========================================================================
+     SECTION: SALES ENABLEMENT
+     Cover pictures come from the Assets folder. The file names in src="..."
+     must match the uploaded files exactly, including capital letters.
+     ========================================================================== -->
+<section id="enablement" class="alt">
+  <div class="wrap">
+
+    <div class="label">Sales Enablement</div>
+    <h2 class="long">Based on my deep relationships with sellers and business partners, I’ve written dozens of solution briefs and other pieces of sales enablement content.</h2>
+
     <div class="grid">
 
       <!-- CARD START: Solution brief - Content-Aware Storage with IBM Fusion -->
@@ -465,7 +470,7 @@
         <div class="tag">Solution brief · IBM Fusion</div>
         <h3>Content-Aware Storage with IBM Fusion</h3>
         <p>How Content-Aware Storage turns unstructured enterprise content into a continuously updated, governed knowledge base for RAG, semantic search, and agentic AI.</p>
-        <a class="more" href="https://www-api.ibm.com/adobe/assets/urn:aaid:aem:aebc78c0-d80f-4cbe-8773-4862ef89cb81/original/as/Fusion">Read the brief (PDF) →</a>
+        <a class="more" href="https://www-api.ibm.com/adobe/assets/urn:aaid:aem:aebc78c0-d80f-4cbe-8773-4862ef89cb81/original/as/Fusion">Read the brief →</a>
       </div>
       <!-- CARD END -->
 
@@ -475,7 +480,7 @@
         <div class="tag">Solution brief · IBM Storage Scale</div>
         <h3>IBM Storage Scale System 6000 AI Data Platform</h3>
         <p>How the AI Data Platform, with content-aware storage and integrated NVIDIA GPU acceleration, lets AI work with live, governed enterprise data in place for training, RAG, and inference.</p>
-        <a class="more" href="https://www.ibm.com/downloads/documents/us-en/16951efbfd37512c">Read the brief (PDF) →</a>
+        <a class="more" href="https://www.ibm.com/downloads/documents/us-en/16951efbfd37512c">Read the brief →</a>
       </div>
       <!-- CARD END -->
 
@@ -485,7 +490,7 @@
         <div class="tag">Solution brief · IBM Fusion</div>
         <h3>IBM Fusion AI</h3>
         <p>An OpenShift-based platform for deploying AI infrastructure quickly, covering RAG data pipelines, Red Hat AI, NVIDIA AI blueprints, and integration with watsonx.data.</p>
-        <a class="more" href="https://www.ibm.com/downloads/documents/us-en/15db523482420b50">Read the brief (PDF) →</a>
+        <a class="more" href="https://www.ibm.com/downloads/documents/us-en/15db523482420b50">Read the brief →</a>
       </div>
       <!-- CARD END -->
 
@@ -500,7 +505,7 @@
      Placeholder cards for now. To fill one in, replace the whole card with a
      copy of a blog post card from the Writing section and edit it.
      ========================================================================== -->
-<section id="agentic-ai" class="alt">
+<section id="agentic-ai">
   <div class="wrap">
 
     <div class="label">Agentic AI</div>
@@ -534,7 +539,7 @@
 <!-- ==========================================================================
      SECTION: RELATIONSHIPS
      ========================================================================== -->
-<section id="relationships">
+<section id="relationships" class="alt">
   <div class="wrap">
 
     <div class="label">Relationships</div>
@@ -575,58 +580,13 @@
 
 
 <!-- ==========================================================================
-     SECTION: SALES ENABLEMENT
-     ========================================================================== -->
-<section id="enablement" class="alt">
-  <div class="wrap">
-
-    <div class="label">Sales Enablement</div>
-    <h2>Content for sellers and partners.</h2>
-    <p class="intro">Since my years as a technical marketing engineer, I've written content for sellers, solutions engineers, and channel partners.</p>
-
-    <!-- TO DO: replace these with real enablement pieces and links -->
-    <div class="grid">
-
-      <!-- CARD START: Launch messaging guides -->
-      <div class="card">
-        <div class="tag">Messaging guide</div>
-        <h3>Launch messaging guides</h3>
-        <p>Single-source-of-truth messaging that keeps launches consistent across sales, partners, and regions.</p>
-        <a class="more" href="#">View sample →</a>
-      </div>
-      <!-- CARD END -->
-
-      <!-- CARD START: SAN enablement -->
-      <div class="card">
-        <div class="tag">Field content</div>
-        <h3>SAN enablement for sellers &amp; partners</h3>
-        <p>Content built around the questions buyers, salespeople, SEs, and channel partners were asking.</p>
-        <a class="more" href="#">View →</a>
-      </div>
-      <!-- CARD END -->
-
-      <!-- CARD START: NVIDIA joint enablement -->
-      <div class="card">
-        <div class="tag">Placeholder</div>
-        <h3>NVIDIA joint enablement</h3>
-        <p>Description to come.</p>
-        <a class="more" href="#">View →</a>
-      </div>
-      <!-- CARD END -->
-
-    </div>
-  </div>
-</section>
-
-
-<!-- ==========================================================================
      SECTION: PUBLICATIONS
      ========================================================================== -->
 <section id="published">
   <div class="wrap">
 
     <div class="label">Publications</div>
-    <h2 class="long">In addition to writing hundreds of articles as a technology reporter, I've also written features for Macworld, Publish, EC&amp;I, and other publications.</h2>
+    <h2 class="long">In addition to writing four books and hundreds of newspaper articles, I've also written features for Macworld, Publish, EC&amp;I, and other publications.</h2>
 
     <div class="grid">
 
